@@ -34,9 +34,14 @@ class Settings(BaseSettings):
     SITE_URL: str = "http://localhost:5173"
     API_BASE_URL: str = "http://localhost:8000"
 
-    # CORS — origins permitidas; vazio em prod porque o front está no mesmo domínio
+    # CORS — front no Vercel, API no Render (domínios diferentes)
     CORS_ORIGINS: list[str] = Field(
         default_factory=lambda: ["http://localhost:5173", "http://localhost:4173"]
+    )
+    # Previews do Vercel mudam a cada deploy; o sufixo do time impede outros projetos
+    CORS_ORIGIN_REGEX: str | None = (
+        r"https://nap-impacta(-[a-z0-9-]+)?-napimpacta\.vercel\.app"
+        r"|https://nap-impacta\.vercel\.app"
     )
 
     @property
