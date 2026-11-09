@@ -67,7 +67,7 @@ nap-impacta/
 ## Deploy no Vercel
 
 1. Importe o repo no Vercel.
-2. Framework preset: **Other** (o `vercel.json` cuida de tudo).
+2. Root Directory: **`frontend`** (usa `frontend/vercel.json`). Deixe Build/Install/Output Command sem override no painel.
 3. Cadastre as env vars listadas em `.env.example`.
 4. Push para `main` dispara deploy em produção; qualquer branch gera preview.
 
